@@ -56,7 +56,13 @@
                 </span>
             </li>
         </c:forEach>
+        <li>
+            <span class="input-group">
+                <button id="page" class="btn btn-default pages" style="width: 526px;" val="1">더보기</button>
+            </span>
+        </li>
     </ul>
+
 </div>
 <%@include file="password.jsp"%>
 

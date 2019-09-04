@@ -1,7 +1,9 @@
 package x.y.z.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.security.crypto.password.*;
 import org.springframework.stereotype.Service;
 import x.y.z.dto.JulyDto;
 import x.y.z.entity.Julystudyboard;
@@ -20,6 +22,7 @@ public class JulyServices {
 
         JulyDto.listResponse response = new JulyDto.listResponse();
         List<JulyDto.listResponse.boardlist> boardlists = new ArrayList<>();
+        Pageable pageable = PageRequest.of(1, 55);
 
         List<Julystudyboard> lists = this.julystudyboardRepository.findAllByIsShowAndIsDeleteOrderByCreatedateDesc(1,0);
 
@@ -57,7 +60,12 @@ public class JulyServices {
     }
 
     public Boolean passwordCheck(Integer idx, String password) {
-        System.out.println(this.passwordEncoder.encode(password));
-        return this.julystudyboardRepository.existsByIdxAndPassword(idx, this.passwordEncoder.encode(password));
+
+        Julystudyboard julystudyboard = this.julystudyboardRepository.findAllByIdx(idx);
+
+        if (this.passwordEncoder.matches(password, julystudyboard.getPassword())) {
+            return true;
+        }
+        return false;
     }
 }

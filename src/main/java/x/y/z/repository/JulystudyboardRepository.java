@@ -22,5 +22,5 @@ public interface JulystudyboardRepository extends JpaRepository<Julystudyboard, 
     @Query("update Julystudyboard t set t.isShow = 0, t.isDelete = 1 where t.idx = :idx")
     int deleteUpdate(@Param("idx") Integer idx);
 
-    Boolean existsByIdxAndPassword(@Param("idx") Integer idx, @Param("password") String password);
+    Julystudyboard findAllByIdx(@Param("idx") Integer idx);
 }
