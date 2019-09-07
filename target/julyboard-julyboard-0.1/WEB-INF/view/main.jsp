@@ -12,20 +12,18 @@
 
 <div class="panel panel-default">
     <!-- Default panel contents -->
-    <div class="panel-heading">7월에 만들기 시작한 방명록이지</div>
+    <div class="panel-heading">2019년 7월 30일 부터 만들기 시작한 방명록이지</div>
     <div class="panel-body">
         <form method="POST" action="/insertGo" name="frm">
             <table>
                 <tbody>
                     <tr>
-                        <td colspan="2">
-                            <button type="submit" name="insertGo" class="btn btn-success">등록</button>
-                        </td>
-                    </tr>
-                    <tr>
                         <td>닉네임</td>
                         <td>
                             <input class="form-control" type="text" name="nickname">
+                        </td>
+                        <td rowspan="2" style="padding-left: 5px;padding-right: 5px;text-align:center;">
+                            <button type="submit" name="insertGo" class="btn btn-success">등록</button>
                         </td>
                     </tr>
                     <tr>
@@ -35,7 +33,7 @@
                         </td>
                     </tr>
                     <tr>
-                        <td colspan="2">
+                        <td colspan="3">
                             <textarea class="form-control" style="width:500px;" name="contents"></textarea>
                         </td>
                     </tr>

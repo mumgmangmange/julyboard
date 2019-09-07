@@ -10,12 +10,11 @@ $(document).ready(function(){
 
     $("#passwordCheckGo").on("click", function(){
 
-        $("#passwordValue").val("");
-
         var chk = $(this).attr("chk").split(" ")[2];
         var id = $("."+chk).attr("id");
         var idx = id.split("_")[1];
         var password = $("#passwordValue").val();
+
         var urls = "./"+chk;
         var datas = {
             "idx" : parseInt(idx)
@@ -26,11 +25,6 @@ $(document).ready(function(){
             datas["contents"] = $("#contents_"+idx).val();
         }
 
-        console.log({
-            url : urls,
-            type: 'POST',
-            data : datas
-        });
         passwordCheck(idx, password, function(){
 
             var datas = {
@@ -63,6 +57,8 @@ $(document).ready(function(){
             type: 'POST',
             data : datas,
             success:function(data){
+
+                $("#passwordValue").val("");
 
                 if (data) {
                     callback();
