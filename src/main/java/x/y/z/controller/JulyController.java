@@ -1,55 +1,62 @@
 package x.y.z.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
+import x.y.z.dto.JulyDto;
 import x.y.z.dto.JulyDto.RequestDto;
-import x.y.z.service.JulyServices;
+import x.y.z.service.JulyService;
 
-@Controller
+import java.util.List;
+
+@RestController
 public class JulyController {
 
-    @Autowired private JulyServices julyServices;
+    @Autowired private JulyService julyService;
 
     /**
-     * 메인리스트
+     * 메인화면
      */
     @GetMapping("/")
-    public ModelAndView main () {
+    public ModelAndView main() {
 
-        // 데이터와 뷰를 동시에 설정이 가능
         ModelAndView mv = new ModelAndView();
-        mv.setViewName("main"); // 뷰의 이름
-        mv.addObject("boardlists", this.julyServices.list().getBoardlists()); // 뷰로 보낼 데이터 값
+        mv.setViewName("main");
         return mv;
     }
+
+
+    /**
+     * 리스트 호출
+     */
+    @PostMapping("/list")
+    public List<JulyDto.ListResponse.Listdata> mainList(@RequestParam("page") Integer page, @RequestParam("pagerow") Integer pagerow) {
+        return this.julyService.list(page, pagerow).getBoardlist();
+    }
+
 
     /**
      * 등록
      * */
-    @PostMapping(value = "/insertGo")
-    public String insertGo(@ModelAttribute RequestDto requestDto) {
-        this.julyServices.insert(requestDto.getNickname(), requestDto.getContents(), requestDto.getPassword());
-        return "redirect:/";
+    @PostMapping(value = "/insert")
+    public void insert(@ModelAttribute RequestDto requestDto) {
+        this.julyService.insert(requestDto.getNickname(), requestDto.getContents(), requestDto.getPassword());
     }
 
     /**
      * 수정
      */
-    @PostMapping(value = "/updateGo")
-    public String updateGo(@ModelAttribute RequestDto requestDto) {
-        this.julyServices.update(requestDto.getIdx(), requestDto.getNickname(), requestDto.getContents());
-        return "redirect:/";
+    @PostMapping(value = "/update")
+    public @ResponseBody Integer update(@ModelAttribute RequestDto requestDto) {
+        return this.julyService.update(requestDto.getIdx(), requestDto.getNickname(), requestDto.getContents());
     }
 
     /**
      * 삭제
      */
-    @PostMapping(value = "/deleteGo")
-    public String deleteGo(@RequestParam("idx") Integer idx) {
-        this.julyServices.delete(idx);
-        return "redirect:/";
+    @PostMapping(value = "/delete")
+    public @ResponseBody Integer delete(@RequestParam("idx") Integer idx) {
+        return this.julyService.delete(idx);
     }
 
     /**
@@ -57,6 +64,6 @@ public class JulyController {
      */
     @PostMapping(value = "/passwordCheck")
     public @ResponseBody Boolean passwordCheck(Integer idx, String password) {
-        return this.julyServices.passwordCheck(idx, password);
+        return this.julyService.passwordCheck(idx, password);
     }
 }

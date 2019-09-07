@@ -3,9 +3,10 @@ package x.y.z.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.crypto.password.*;
 import org.springframework.stereotype.Service;
-import x.y.z.dto.JulyDto;
+import x.y.z.dto.JulyDto.ListResponse;
 import x.y.z.entity.Julystudyboard;
 import x.y.z.repository.JulystudyboardRepository;
 
@@ -13,22 +14,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class JulyServices {
+public class JulyService {
 
     @Autowired JulystudyboardRepository julystudyboardRepository;
     @Autowired PasswordEncoder passwordEncoder;
 
-    public JulyDto.listResponse list() {
+    public ListResponse list(Integer page, Integer pagerow) {
 
-        JulyDto.listResponse response = new JulyDto.listResponse();
-        List<JulyDto.listResponse.boardlist> boardlists = new ArrayList<>();
-        Pageable pageable = PageRequest.of(1, 55);
+        ListResponse response = new ListResponse();
+        List<ListResponse.Listdata> boardlists = new ArrayList<>();
+        Pageable pageable = PageRequest.of((page-1), pagerow, new Sort(Sort.Direction.DESC, "idx"));
 
-        List<Julystudyboard> lists = this.julystudyboardRepository.findAllByIsShowAndIsDeleteOrderByCreatedateDesc(1,0);
+        List<Julystudyboard> lists = this.julystudyboardRepository.findAllByIsShowAndIsDeleteOrderByIdxDesc(1,0, pageable);
+
+        System.out.println(lists);
 
         for (Julystudyboard jsb : lists) {
 
-            JulyDto.listResponse.boardlist boardlist = new JulyDto.listResponse.boardlist();
+            ListResponse.Listdata boardlist = new ListResponse.Listdata();
 
             boardlist.setContents(jsb.getContent());
             boardlist.setIdx(jsb.getIdx());
@@ -37,7 +40,7 @@ public class JulyServices {
             boardlists.add(boardlist);
         }
 
-        response.setBoardlists(boardlists);
+        response.setBoardlist(boardlists);
         return response;
     }
 

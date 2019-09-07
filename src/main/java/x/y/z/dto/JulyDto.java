@@ -7,12 +7,12 @@ import java.util.List;
 public class JulyDto {
 
     @Data
-    public static class listResponse {
+    public static class ListResponse {
 
-        List<boardlist> boardlists;
+        List<Listdata> boardlist;
 
         @Data
-        public static class boardlist {
+        public static class Listdata {
             private int idx;
             private String nickname;
             private String contents;
