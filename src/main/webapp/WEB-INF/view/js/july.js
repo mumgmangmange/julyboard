@@ -2,9 +2,10 @@ $(document).ready(function(){
 
     $(document).on("click", ".pages", function(){
 
-        var page = parseInt($(this).attr("id").split("_")[1])+1;
-        var pagerow = page * 5;
-        listLoad(1, pagerow);
+        var rowidx = parseInt($(this).attr("id").split("_")[1])+1;
+        var pagerow = rowidx * 5;
+
+        listLoad(1, pagerow, rowidx);
     });
 
     $("#insertGo").on("click",function(){
@@ -71,10 +72,10 @@ $(document).ready(function(){
         });
     });
 
-    listLoad(1, 5);
+    listLoad(1, 5, 1);
 });
 
-function listLoad(page, pagerow) {
+function listLoad(page, pagerow, rowidx) {
 
     var datas = {
         "page" : page,
@@ -87,12 +88,12 @@ function listLoad(page, pagerow) {
         data : datas,
         success : function (response) {
 
-            $("#subListArea").html(makeSubListArea(page, response));
+            $("#subListArea").html(makeSubListArea(pagerow, response, rowidx));
         }
     });
 }
 
-function makeSubListArea(page, datas) {
+function makeSubListArea(pagerow, datas, rowidx) {
 
     var tags = "";
 
@@ -113,12 +114,13 @@ function makeSubListArea(page, datas) {
         tags += '</li>';
     }
 
-    tags += '<li>';
-    tags += '<span class="input-group" style="display: block;padding-top: 18px;">';
-    tags += '<button id="page_1" class="btn btn-default pages" style="width: 526px;">더보기</button>';
-    tags += '</span>';
-    tags += '</li>';
-
+    if (datas.length >= pagerow) {
+        tags += '<li>';
+        tags += '<span class="input-group" style="display: block;padding-top: 18px;">';
+        tags += '<button id="page_'+rowidx+'" class="btn btn-default pages" style="width: 526px;">더보기</button>';
+        tags += '</span>';
+        tags += '</li>';
+    }
     return tags;
 }
 
