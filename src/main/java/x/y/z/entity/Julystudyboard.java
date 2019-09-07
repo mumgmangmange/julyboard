@@ -13,24 +13,24 @@ public class Julystudyboard {
     @GeneratedValue(strategy= GenerationType.IDENTITY)
     public int idx;
 
-    @Column(name="nickname", nullable=true)
+    @Column(name="nickname")
     public String nickname;
 
-    @Column(name="content", nullable=true)
+    @Column(name="content")
     public String content;
 
-    @Column(name="password", nullable=true)
+    @Column(name="password")
     public String password;
 
-    @Column(name="createdate", nullable=true)
+    @Column(name="createdate")
     public Date createdate = new Date();
 
-    @Column(name="updatedate", nullable=true)
+    @Column(name="updatedate")
     public Date updatedate = new Date();
 
-    @Column(name="isShow", nullable=true)
+    @Column(name="isShow")
     public int isShow = 1;
 
-    @Column(name="isDelete", nullable=true)
+    @Column(name="isDelete")
     public int isDelete = 0;
 }

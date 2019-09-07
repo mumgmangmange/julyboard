@@ -39,7 +39,11 @@ $(document).ready(function(){
             $.ajax({
                 url : urls,
                 type: 'POST',
-                data : datas
+                data : datas,
+                success : function () {
+                    console.log("완료!!");
+                    location.reload();
+                }
             });
         });
     });
