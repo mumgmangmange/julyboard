@@ -11,7 +11,7 @@ public class Julystudyboard {
 
     @Id
     @GeneratedValue(strategy= GenerationType.IDENTITY)
-    public int idx;
+    public Long idx;
     public String nickname;
     public String content;
     public String password;

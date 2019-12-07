@@ -17,11 +17,11 @@ public interface JulystudyboardRepository extends JpaRepository<Julystudyboard, 
 
     @Modifying
     @Query("update Julystudyboard t set t.content = :content, t.nickname = :nickname where t.idx = :idx")
-    int update(@Param("content") String content, @Param("nickname") String nickname, @Param("idx") Integer idx);
+    int update(@Param("content") String content, @Param("nickname") String nickname, @Param("idx") Long idx);
 
     @Modifying
     @Query("update Julystudyboard t set t.isShow = 0, t.isDelete = 1 where t.idx = :idx")
-    int deleteUpdate(@Param("idx") Integer idx);
+    int deleteUpdate(@Param("idx") Long idx);
 
-    Julystudyboard findAllByIdx(@Param("idx") Integer idx);
+    Julystudyboard findAllByIdx(@Param("idx") Long idx);
 }

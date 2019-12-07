@@ -4,9 +4,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-import org.springframework.security.crypto.password.*;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import x.y.z.dto.JulyDto.ListResponse;
+import x.y.z.dto.CrudDto;
 import x.y.z.entity.Julystudyboard;
 import x.y.z.repository.JulystudyboardRepository;
 
@@ -14,24 +14,22 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class JulyService {
+public class CrudService {
 
     @Autowired JulystudyboardRepository julystudyboardRepository;
     @Autowired PasswordEncoder passwordEncoder;
 
-    public ListResponse list(Integer page, Integer pagerow) {
+    public CrudDto.ListResponse list(Integer page, Integer pagerow) {
 
-        ListResponse response = new ListResponse();
-        List<ListResponse.Listdata> boardlists = new ArrayList<>();
+        CrudDto.ListResponse response = new CrudDto.ListResponse();
+        List<CrudDto.ListResponse.Listdata> boardlists = new ArrayList<>();
         Pageable pageable = PageRequest.of((page-1), pagerow, new Sort(Sort.Direction.DESC, "idx"));
 
         List<Julystudyboard> lists = this.julystudyboardRepository.findAllByIsShowAndIsDeleteOrderByIdxDesc(1,0, pageable);
 
-        System.out.println(lists);
-
         for (Julystudyboard jsb : lists) {
 
-            ListResponse.Listdata boardlist = new ListResponse.Listdata();
+            CrudDto.ListResponse.Listdata boardlist = new CrudDto.ListResponse.Listdata();
 
             boardlist.setContents(jsb.getContent());
             boardlist.setIdx(jsb.getIdx());
@@ -54,15 +52,20 @@ public class JulyService {
         this.julystudyboardRepository.save(julystudyboard);
     }
 
-    public Integer update(Integer idx, String nickName, String contents) {
-        return this.julystudyboardRepository.update(contents, nickName, idx);
+    public void update(Long idx, String nickName, String contents) {
+
+        Julystudyboard julystudyboard = new Julystudyboard();
+        julystudyboard.setIdx(idx);
+        julystudyboard.setContent(contents);
+        julystudyboard.setNickname(nickName);
+        this.julystudyboardRepository.update(contents, nickName, idx);
     }
 
-    public Integer delete(Integer idx) {
+    public Integer delete(Long idx) {
         return this.julystudyboardRepository.deleteUpdate(idx);
     }
 
-    public Boolean passwordCheck(Integer idx, String password) {
+    public Boolean passwordCheck(Long idx, String password) {
 
         Julystudyboard julystudyboard = this.julystudyboardRepository.findAllByIdx(idx);
 

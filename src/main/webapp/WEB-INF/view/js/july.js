@@ -102,14 +102,14 @@ function makeSubListArea(pagerow, datas, rowidx) {
         var data = datas[d];
 
         tags += '<li class="list-group-item" id="listArea" style="padding-bottom: 0px;">';
-        tags += '<span class="input-group" style="display: inline-block;">';
-        tags += '<input type="text" id="nickname_'+data.idx+'" class="form-control" value="'+data.nickname+'" style="width:100px;">';
-        tags += '<input type="text" id="contents_'+data.idx+'" class="form-control" value="'+data.contents+'" style="width:300px;">';
+        tags += '<span class="input-group" style="display: inline-block;width:80%">';
+        tags += '<input type="text" id="nickname_'+data.idx+'" class="form-control" value="'+data.nickname+'" style="width:20%;">';
+        tags += '<input type="text" id="contents_'+data.idx+'" class="form-control" value="'+data.contents+'" style="width:80%;">';
         tags += '</span>';
 
         tags += '<span class="list-group btn-group" style="display: inline-block;margin-bottom: 15px;padding-top: -10px;margin-top: -10px;margin-left: 5px;">';
-        tags += '<button id="update_'+data.idx+'" class="btn btn-warning update" data-toggle="modal" data-target="#passwordCheckArea">수정</button>';
-        tags += '<button id="delete_'+data.idx+'" class="btn btn-danger delete" data-toggle="modal" data-target="#passwordCheckArea">삭제</button>';
+        tags += '<button id="update_'+data.idx+'" class="btn btn-warning update" data-toggle="modal" data-target="#passwordCheckArea" style="background-color:forestgreen;border-color:forestgreen">수정</button>';
+        tags += '<button id="delete_'+data.idx+'" class="btn btn-danger delete" data-toggle="modal" data-target="#passwordCheckArea" style="background-color:indianred;border-color:indianred">삭제</button>';
         tags += '</span>';
         tags += '</li>';
     }

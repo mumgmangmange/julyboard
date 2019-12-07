@@ -4,7 +4,7 @@ import lombok.Data;
 
 import java.util.List;
 
-public class JulyDto {
+public class CrudDto {
 
     @Data
     public static class ListResponse {
@@ -13,7 +13,7 @@ public class JulyDto {
 
         @Data
         public static class Listdata {
-            private int idx;
+            private Long idx;
             private String nickname;
             private String contents;
         }
@@ -22,7 +22,7 @@ public class JulyDto {
     @Data
     public static class RequestDto {
 
-        private Integer idx;
+        private Long idx;
         private String nickname;
         private String contents;
         private String password;
